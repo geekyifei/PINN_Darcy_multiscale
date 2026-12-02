@@ -1,0 +1,87 @@
+{
+  "config": {
+    "Lx": 0.5,
+    "Ly": 0.5,
+    "Nx": 128,
+    "Ny": 128,
+    "mean_y": -3.0,
+    "var_y": 0.81
+  },
+  "n_real": 200,
+  "seed": 20240,
+  "kle_rel_tol": 1e-12,
+  "gammas": [
+    0.5,
+    0.2,
+    0.1,
+    0.05,
+    0.02
+  ],
+  "per_gamma": {
+    "gamma_0.5": {
+      "gamma": 0.5,
+      "mx": 9,
+      "my": 9,
+      "n_modes_2d": 81,
+      "retained_fraction": 0.9999999999999512,
+      "sample_variance": 0.8123016918722564,
+      "energy_fraction": 0.99,
+      "n_kle_energy": 6,
+      "k_c_energy": 0.6830822015824437,
+      "n_fourier_energy": 1.4658711977588557,
+      "k_1e_cycles_per_domain": 0.3183098861837907
+    },
+    "gamma_0.2": {
+      "gamma": 0.2,
+      "mx": 14,
+      "my": 14,
+      "n_modes_2d": 196,
+      "retained_fraction": 0.999999999999762,
+      "sample_variance": 0.8316240186962528,
+      "energy_fraction": 0.99,
+      "n_kle_energy": 16,
+      "k_c_energy": 1.7077055039561093,
+      "n_fourier_energy": 9.161694985992849,
+      "k_1e_cycles_per_domain": 0.7957747154594768
+    },
+    "gamma_0.1": {
+      "gamma": 0.1,
+      "mx": 22,
+      "my": 22,
+      "n_modes_2d": 484,
+      "retained_fraction": 0.9999999999994877,
+      "sample_variance": 0.8302016276950441,
+      "energy_fraction": 0.99,
+      "n_kle_energy": 49,
+      "k_c_energy": 3.4154110079122186,
+      "n_fourier_energy": 36.646779943971396,
+      "k_1e_cycles_per_domain": 1.5915494309189535
+    },
+    "gamma_0.05": {
+      "gamma": 0.05,
+      "mx": 39,
+      "my": 39,
+      "n_modes_2d": 1521,
+      "retained_fraction": 0.999999999999788,
+      "sample_variance": 0.8172781421223339,
+      "energy_fraction": 0.99,
+      "n_kle_energy": 169,
+      "k_c_energy": 6.830822015824437,
+      "n_fourier_energy": 146.58711977588558,
+      "k_1e_cycles_per_domain": 3.183098861837907
+    },
+    "gamma_0.02": {
+      "gamma": 0.02,
+      "mx": 88,
+      "my": 88,
+      "n_modes_2d": 7744,
+      "retained_fraction": 0.9999999999998126,
+      "sample_variance": 0.812238742329048,
+      "energy_fraction": 0.99,
+      "n_kle_energy": 968,
+      "k_c_energy": 17.077055039561092,
+      "n_fourier_energy": 916.1694985992847,
+      "k_1e_cycles_per_domain": 7.957747154594767
+    }
+  }
+}

@@ -1,0 +1,14 @@
+4 runs, 50000 steps, lr 0.001 -> 1e-05 (exponential), clip 2 x median, 4096 new interior points per step; device slots ['cuda:0', 'cuda:1', 'cuda:2', 'cuda:3']
+  strong_ID_fair                     to run  train_strongform.py --protocol fair --epochs 50000 --weights ID --n-colloc 4096 --clip 2 --device @DEVICE --seed 0
+  dd_ID_fair                         to run  train_dd.py --protocol fair --epochs 50000 --weights ID --n-colloc 4096 --clip 2 --device @DEVICE --seed 0
+  strong_hardD_ID_fair               to run  train_strong_hardD.py --steps 50000 --weights ID --n-colloc 4096 --lr 0.001 --lr-final 1e-05 --clip 2 --device @DEVICE --seed 0
+  hsf_concat_fair                    to run  train_hsf.py --protocol fair --head-arch concat --steps 50000 --batch 4096 --lr 0.001 --clip 2 --device @DEVICE --seed 0
+[15:16:21] start strong_ID_fair on cuda:0  (log: results/logs/train_strong_ID_fair.log)
+[15:16:21] start dd_ID_fair on cuda:1  (log: results/logs/train_dd_ID_fair.log)
+[15:16:21] start strong_hardD_ID_fair on cuda:2  (log: results/logs/train_strong_hardD_ID_fair.log)
+[15:16:21] start hsf_concat_fair on cuda:3  (log: results/logs/train_hsf_concat_fair.log)
+[16:55:36] finished strong_hardD_ID_fair (exit 0)
+[16:56:36] finished strong_ID_fair (exit 0)
+[17:29:46] finished hsf_concat_fair (exit 0)
+[20:51:27] finished dd_ID_fair (exit 0)
+scikit-fem is not installed in this environment: training done, evaluation skipped.  Run with --eval-only where scikit-fem is available (pip install scikit-fem).

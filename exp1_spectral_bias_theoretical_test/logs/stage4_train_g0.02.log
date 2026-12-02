@@ -1,0 +1,31 @@
+[train] gamma=0.02 gd ...
+/Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/ntk_train_vs_bound.py:314: RuntimeWarning: invalid value encountered in multiply
+  expo = 2.0 * np.asarray(steps, dtype=np.float64)[:, None] * log_base
+  final MSE/MSE0 = 8.753952e-01  predicted 9.493492e-01  max dex dev 0.052 (25905s)
+[train] gamma=0.02 adam ...
+  final MSE/MSE0 = 1.531557e-01 (7493s)
+
+==============================================================================
+Trained MSE vs the NTK prediction
+==============================================================================
+  gamma    opt   steps     lam_1 t  final MSE/MSE0    predicted  max dex dev
+    0.5     gd   10000   5.000e+03      7.2033e-04   1.2824e-03        0.261
+    0.2     gd   10000   5.000e+03      1.1130e-02   1.8793e-01        1.227
+    0.1     gd   10000   5.000e+03      2.8861e-02   6.2607e-01        1.336
+   0.05     gd   10000   5.000e+03      2.7497e-01   8.1682e-01        0.473
+   0.02   adam    3000         n/a      1.5316e-01          n/a          n/a
+   0.02     gd   10000   5.000e+03      8.7540e-01   9.4935e-01        0.052
+
+'max dex dev' is the largest |log10(trained / predicted)| over the whole trace:
+0.30 is a factor of 2, 1.0 is a decade.  It is the test of the lazy-regime
+assumption, with sampling scatter and time discretisation both removed.
+
+  gamma   R_inf (this draw)   R_inf (ensemble)   best MSE reached  below floor?
+   0.02          7.7330e-01         7.5430e-01         1.5316e-01  YES
+
+Adam is not a discretisation of the flow, so only the floor is a prediction for
+it: getting below R(inf) would mean the kernel has moved, i.e. the network has
+left the lazy regime the analysis assumes.
+
+wrote /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/train_vs_bound_128_g0.02.json
+      /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig5_train_vs_ntk_bound.png

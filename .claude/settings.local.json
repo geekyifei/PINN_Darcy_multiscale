@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l /Users/yifeizong/Desktop/multiscale_PINN/PINN_Darcy_multiscale/*.py /Users/yifeizong/Desktop/multiscale_PINN/PINN_Darcy_multiscale/2d_darcy/*.py)",
+      "Bash(python -c ' *)",
+      "Bash(sysctl -n hw.memsize hw.ncpu machdep.cpu.brand_string)",
+      "Bash(python -c \"import functorch; print\\('functorch', functorch.__version__ if hasattr\\(functorch,'__version__'\\) else 'ok'\\); from functorch import jacrev, vmap, make_functional; print\\('jacrev/vmap/make_functional ok'\\)\")",
+      "Bash(conda env *)",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python *)",
+      "Bash(OMP_NUM_THREADS=2 /Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python *)",
+      "Bash(OMP_NUM_THREADS=4 /Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python *)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0,'data'\\); import kle_lognormal_gaussian_separable as m; print\\(m.__file__\\)\")",
+      "Bash(python spectral_bias_test/ntk_gamma_mse_vs_time.py)",
+      "Bash(python -c \"import torch,scipy,numpy;print\\(torch.__version__,scipy.__version__,numpy.__version__\\)\")",
+      "Bash(sysctl -n hw.memsize hw.ncpu)",
+      "Read(//opt/homebrew/Caskroom/miniforge/base/**)",
+      "Bash(python -c \"import functorch; print\\('functorch ok'\\)\")",
+      "Bash(OMP_NUM_THREADS=1 timeout 100 /Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python eig2.py)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python eig2.py)",
+      "Bash(python *)",
+      "Bash(export OMP_NUM_THREADS=14 OPENBLAS_NUM_THREADS=14 MKL_NUM_THREADS=14 VECLIB_MAXIMUM_THREADS=14)",
+      "Bash(time ./run_all.sh --grid 32 --gd-steps 60 --adam-steps 60)",
+      "Bash(rm -f results/ntk_spectral_bias_32.npz results/summary_32.json results/gamma_mse_time_32.* results/report_tables_32.md results/train_vs_bound_32*.json)",
+      "Bash(nohup ./run_all.sh)",
+      "Bash(echo \"launched pid $!  -> logs/run_all_128.log\")",
+      "Bash(python3 *)",
+      "Bash(OMP_NUM_THREADS=8 python3 ntk_train_vs_bound.py --gammas 0.5 --gd-steps 60 --threads 8 --tag _smoke --figure-dir /private/tmp/claude-501/-Users-yifeizong-Desktop-multiscale-PINN-repo-PINN-Darcy-multiscale/d6f0b1fa-383e-4caf-9b94-06d9a987a25f/scratchpad/figs)",
+      "Bash(bash -n run_all.sh)",
+      "Bash(OMP_NUM_THREADS=8 python3 ntk_train_vs_bound.py --gammas 0.5 --gd-steps 30 --threads 8 --tag _smoke --figure-dir /private/tmp/claude-501/-Users-yifeizong-Desktop-multiscale-PINN-repo-PINN-Darcy-multiscale/d6f0b1fa-383e-4caf-9b94-06d9a987a25f/scratchpad/figs)",
+      "Bash(./run_all.sh --help)"
+    ]
+  }
+}

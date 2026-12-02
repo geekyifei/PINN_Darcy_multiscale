@@ -1,0 +1,486 @@
+{
+ "runs": [
+  {
+   "method": "vanilla",
+   "gamma": 0.02,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.02_l2_ID_vanilla_s0_st50000",
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.20389932695010765,
+   "max_abs": 0.22292031242078902,
+   "large_scale_share": 0.9885743458713447,
+   "final_loss": 483.89827239990234,
+   "wall_s": 4023.910118818283
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.02,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.02_l2_ID_small_s0_st50000",
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.27399134704175243,
+   "max_abs": 0.33444271325116637,
+   "large_scale_share": 0.9918219054382632,
+   "final_loss": 218.05362701416016,
+   "wall_s": 16831.62113595009
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.02,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.02_hsf_small_s0_st50000",
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.0006162565243454321,
+   "max_abs": 0.002816925158324768,
+   "large_scale_share": 0.6272182851070698,
+   "final_loss": 0.00018885355212842114,
+   "wall_s": 4783.1871609687805
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.05,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.05_l2_ID_vanilla_s0_st50000",
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.024758346549089854,
+   "max_abs": 0.04452557822641756,
+   "large_scale_share": 0.9949500739854131,
+   "final_loss": 16.96879287147522,
+   "wall_s": 4021.3992133140564
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.05,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.05_l2_ID_small_s0_st50000",
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.04905817619790791,
+   "max_abs": 0.07629431242046286,
+   "large_scale_share": 0.9946852908262086,
+   "final_loss": 5.626783037185669,
+   "wall_s": 15513.202203512192
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.05,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.05_hsf_small_s0_st50000",
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.0001539919357728629,
+   "max_abs": 0.0005336121676808026,
+   "large_scale_share": 0.7318442440123776,
+   "final_loss": 3.3414546296626213e-06,
+   "wall_s": 4744.09131860733
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.1,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.1_l2_ID_vanilla_s0_st50000",
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.006225152417147118,
+   "max_abs": 0.00978498158720438,
+   "large_scale_share": 0.992208181037898,
+   "final_loss": 2.1683273038864135,
+   "wall_s": 4025.052414417267
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.1,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.1_l2_ID_small_s0_st50000",
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.0009843443334394673,
+   "max_abs": 0.001958368138948452,
+   "large_scale_share": 0.9911274172202398,
+   "final_loss": 0.16225017546117307,
+   "wall_s": 15560.74280166626
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.1,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.1_hsf_small_s0_st50000",
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 5.040177851714111e-05,
+   "max_abs": 0.00012370133901395963,
+   "large_scale_share": 0.7646914377369007,
+   "final_loss": 1.506553498984431e-07,
+   "wall_s": 4790.878647327423
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.2,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.2_l2_ID_vanilla_s0_st50000",
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.003231417231757949,
+   "max_abs": 0.009997908005358713,
+   "large_scale_share": 0.996609078637951,
+   "final_loss": 0.5538458424210548,
+   "wall_s": 1360.5409488677979
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.2,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.2_l2_ID_small_s0_st50000",
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 5.883798799630286e-05,
+   "max_abs": 0.0001316982421297741,
+   "large_scale_share": 0.9243306540946674,
+   "final_loss": 0.009080573871731758,
+   "wall_s": 15004.020731925964
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.2,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.2_hsf_small_s0_st50000",
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 2.1866951382583412e-05,
+   "max_abs": 3.9965368171079874e-05,
+   "large_scale_share": 0.9407117598197458,
+   "final_loss": 9.003101862248286e-09,
+   "wall_s": 4791.179442882538
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.5,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.5_l2_ID_vanilla_s0_st50000",
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 0.00047561030281904676,
+   "max_abs": 0.001036438511976101,
+   "large_scale_share": 0.9965157899108453,
+   "final_loss": 0.028550860952585935,
+   "wall_s": 1356.5122866630554
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.5,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.5_l2_ID_small_s0_st50000",
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 1.0304730455085593e-05,
+   "max_abs": 1.5442291273190523e-05,
+   "large_scale_share": 0.8553036188757046,
+   "final_loss": 7.409469038248062e-05,
+   "wall_s": 14988.645599603653
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.5,
+   "sampling": "redrawn",
+   "npts": 4096,
+   "seed": 0,
+   "steps": 50000,
+   "tag": "g0.5_hsf_small_s0_st50000",
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "rel_l2": 7.960163061975374e-06,
+   "max_abs": 1.393992292687829e-05,
+   "large_scale_share": 0.7720751118107393,
+   "final_loss": 5.399656869964353e-10,
+   "wall_s": 2278.15758395195
+  }
+ ],
+ "summary": [
+  {
+   "method": "vanilla",
+   "gamma": 0.02,
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.20389932695010765,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.20389932695010765,
+   "rel_l2_max": 0.20389932695010765,
+   "max_abs_mean": 0.22292031242078902,
+   "large_scale_share_mean": 0.9885743458713447
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.02,
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.27399134704175243,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.27399134704175243,
+   "rel_l2_max": 0.27399134704175243,
+   "max_abs_mean": 0.33444271325116637,
+   "large_scale_share_mean": 0.9918219054382632
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.02,
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.0006162565243454321,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.0006162565243454321,
+   "rel_l2_max": 0.0006162565243454321,
+   "max_abs_mean": 0.002816925158324768,
+   "large_scale_share_mean": 0.6272182851070698
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.05,
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.024758346549089854,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.024758346549089854,
+   "rel_l2_max": 0.024758346549089854,
+   "max_abs_mean": 0.04452557822641756,
+   "large_scale_share_mean": 0.9949500739854131
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.05,
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.04905817619790791,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.04905817619790791,
+   "rel_l2_max": 0.04905817619790791,
+   "max_abs_mean": 0.07629431242046286,
+   "large_scale_share_mean": 0.9946852908262086
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.05,
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.0001539919357728629,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.0001539919357728629,
+   "rel_l2_max": 0.0001539919357728629,
+   "max_abs_mean": 0.0005336121676808026,
+   "large_scale_share_mean": 0.7318442440123776
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.1,
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.006225152417147118,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.006225152417147118,
+   "rel_l2_max": 0.006225152417147118,
+   "max_abs_mean": 0.00978498158720438,
+   "large_scale_share_mean": 0.992208181037898
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.1,
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.0009843443334394673,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.0009843443334394673,
+   "rel_l2_max": 0.0009843443334394673,
+   "max_abs_mean": 0.001958368138948452,
+   "large_scale_share_mean": 0.9911274172202398
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.1,
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 5.040177851714111e-05,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 5.040177851714111e-05,
+   "rel_l2_max": 5.040177851714111e-05,
+   "max_abs_mean": 0.00012370133901395963,
+   "large_scale_share_mean": 0.7646914377369007
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.2,
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.003231417231757949,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.003231417231757949,
+   "rel_l2_max": 0.003231417231757949,
+   "max_abs_mean": 0.009997908005358713,
+   "large_scale_share_mean": 0.996609078637951
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.2,
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 5.883798799630286e-05,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 5.883798799630286e-05,
+   "rel_l2_max": 5.883798799630286e-05,
+   "max_abs_mean": 0.0001316982421297741,
+   "large_scale_share_mean": 0.9243306540946674
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.2,
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 2.1866951382583412e-05,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 2.1866951382583412e-05,
+   "rel_l2_max": 2.1866951382583412e-05,
+   "max_abs_mean": 3.9965368171079874e-05,
+   "large_scale_share_mean": 0.9407117598197458
+  },
+  {
+   "method": "vanilla",
+   "gamma": 0.5,
+   "method_label": "Vanilla PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 0.00047561030281904676,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 0.00047561030281904676,
+   "rel_l2_max": 0.00047561030281904676,
+   "max_abs_mean": 0.001036438511976101,
+   "large_scale_share_mean": 0.9965157899108453
+  },
+  {
+   "method": "fourier",
+   "gamma": 0.5,
+   "method_label": "Fourier PINN (ID)",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 1.0304730455085593e-05,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 1.0304730455085593e-05,
+   "rel_l2_max": 1.0304730455085593e-05,
+   "max_abs_mean": 1.5442291273190523e-05,
+   "large_scale_share_mean": 0.8553036188757046
+  },
+  {
+   "method": "hsf",
+   "gamma": 0.5,
+   "method_label": "HSF-PINN",
+   "sampling_label": "redrawn every step",
+   "n_seeds": 1,
+   "seeds": [
+    0
+   ],
+   "rel_l2_mean": 7.960163061975374e-06,
+   "rel_l2_std": 0.0,
+   "rel_l2_min": 7.960163061975374e-06,
+   "rel_l2_max": 7.960163061975374e-06,
+   "max_abs_mean": 1.393992292687829e-05,
+   "large_scale_share_mean": 0.7720751118107393
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+==================================================================
+spectral-bias pipeline
+  repo        : /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale
+  python      : /Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python
+  torch 2.5.1, cuda available: False
+  grid        : 128x128
+  gammas      : 0.5 0.2 0.1 0.05 0.02
+  stage 1     : device=auto, 4.0 GB per Jacobian block
+  cores       : 14  (solo stages 14 thr; train 5 jobs x 2 thr)
+  train stage : 10000 GD + 3000 Adam steps per gamma
+  logs        : /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/logs
+==================================================================
+
+--- [0] KLE ensembles
+    present, skipping (use --force to rebuild)
+--- [0] done in 0s
+
+--- [1] empirical NTK + exact projections  (the long single-process stage)
+==============================================================================
+NTK spectral bias vs log-conductivity correlation length
+==============================================================================
+NTK grid        : 128 x 128 (16384 points) on [0,0.5]^2
+network         : 2 -> 1000 -> 1000 -> 1, tanh, standard PyTorch init
+input scaling   : unit
+gammas          : [0.5, 0.2, 0.1, 0.05, 0.02]
+targets         : covariance operator, no realizations
+
+[1/6] empirical NTK (architecture + point locations only)
+  device          : cpu
+  parameters      : 1,005,001
+  points          : 16,384
+  parameter chunks: 31 (<= 4.00 GB per Jacobian block, plus 2.00 GB for the Gram)
+    chunk   1/31  elapsed    78.5s  eta  2355.4s
+    chunk   2/31  elapsed   158.1s  eta  2292.1s
+    chunk   3/31  elapsed   235.3s  eta  2196.5s
+    chunk   4/31  elapsed   312.1s  eta  2106.6s
+    chunk   5/31  elapsed   388.6s  eta  2020.8s
+    chunk   6/31  elapsed   465.3s  eta  1938.8s
+    chunk   7/31  elapsed   541.7s  eta  1857.1s
+    chunk   8/31  elapsed   617.7s  eta  1776.0s
+    chunk   9/31  elapsed   693.5s  eta  1695.2s
+    chunk  10/31  elapsed   770.0s  eta  1617.1s
+    chunk  11/31  elapsed   846.4s  eta  1538.8s
+    chunk  12/31  elapsed   922.8s  eta  1461.1s
+    chunk  13/31  elapsed   999.6s  eta  1384.1s
+    chunk  14/31  elapsed  1076.4s  eta  1307.0s
+    chunk  15/31  elapsed  1152.9s  eta  1229.7s
+    chunk  16/31  elapsed  1229.2s  eta  1152.4s
+    chunk  17/31  elapsed  1305.9s  eta  1075.4s
+    chunk  18/31  elapsed  1382.9s  eta   998.8s
+    chunk  19/31  elapsed  1459.4s  eta   921.7s
+    chunk  20/31  elapsed  1536.8s  eta   845.2s
+    chunk  21/31  elapsed  1613.4s  eta   768.3s
+    chunk  22/31  elapsed  1689.8s  eta   691.3s
+    chunk  23/31  elapsed  1766.5s  eta   614.4s
+    chunk  24/31  elapsed  1843.2s  eta   537.6s
+    chunk  25/31  elapsed  1919.5s  eta   460.7s
+    chunk  26/31  elapsed  1995.8s  eta   383.8s
+    chunk  27/31  elapsed  2072.3s  eta   307.0s
+    chunk  28/31  elapsed  2149.0s  eta   230.3s
+    chunk  29/31  elapsed  2225.9s  eta   153.5s
+    chunk  30/31  elapsed  2302.8s  eta    76.8s
+    chunk  31/31  elapsed  2373.4s  eta     0.0s
+  done in 2374.4s
+  chunked-vs-direct max rel. error: 2.108e-15
+[2/4] eigendecomposition (float64)
+  done in 126.0s   lambda_1=1.191613e+06  lambda_N=-1.019131e-09  asymmetry=0.00e+00  trace check=2.80e-14
+  numerical rank (lambda > 1e-14 lambda_1): 69 of 16384
+[3/4] resolved-subspace overlap  |q_i^H e_m|^2
+  done in 0.0s   Parseval max|sum_m P - 1| = 1.42e-14
+  bandwidth k_res = 3 cycles/domain (learnable share >= 1/2; grid Nyquist = 64)
+
+     k   bins   learnable   rho_k(inf)
+     0      1    1.000000   2.3315e-15
+     1      8    1.000000   3.9441e-08
+     2     12    0.999908   9.2041e-05
+     3     16    0.946353   5.3647e-02
+     4     32    0.369785   6.3022e-01
+     5     28    0.145708   8.5429e-01
+     6     40    0.072026   9.2797e-01
+     7     40    0.048985   9.5102e-01
+     8     48    0.031208   9.6879e-01
+     9     68    0.019410   9.8059e-01
+
+[4/4] exact projection  E_i = q_i^T C_gamma q_i
+
+  gamma    k_99   sumE/tr(C)       R(inf)   R(inf) KLE
+    0.5    0.68   1.00000000   2.3463e-12   2.3394e-12
+    0.2    1.71   1.00000000   4.8388e-07   4.8388e-07
+    0.1    3.42   1.00000000   6.3696e-03   6.3696e-03
+   0.05    6.83   1.00000000   2.2537e-01   2.2537e-01
+   0.02   17.08   1.00000000   7.5430e-01   7.5430e-01
+
+  worst |sumE/tr(C) - 1| = 4.44e-15   (realization averaging gave 2.7e-2)
+
+  the k_99 -> NTK map, and the same conclusion without binning
+  gamma    k_99  unlearnable(k_99)   R_inf (exact)
+    0.5    0.68         2.6941e-08      2.3463e-12
+    0.2    1.71         6.5150e-05      4.8388e-07
+    0.1    3.42         2.9316e-01      6.3696e-03
+   0.05    6.83         9.4712e-01      2.2537e-01
+   0.02   17.08         9.9707e-01      7.5430e-01
+
+figures
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig1_kle_eigenvalue_decay.png
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig2_ntk_eigenvalue_decay.png
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/ntk_spectral_bias_128.npz
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/summary_128.json
+
+done.  Now run ntk_gamma_mse_vs_time.py for figures 3 and 4.
+--- [1] done in 5134s
+
+--- [2] R_gamma(t) and T(gamma, delta)
+==============================================================================
+Covariance-projected MSE decay time   R(t) = sum E_i e^{-4 lam_i t} / sum E_i
+delta = 0.001,  NTK rank 69 of 16384,  E_i exact (closed-form separable RBF projection)
+==============================================================================
+
+  gamma    k_99   sumE/tr(C)       R(inf)      T (raw)       lam_1 T  verdict
+    0.5    0.68   1.00000000   2.3463e-12   1.7259e-03    2.0566e+03  reachable
+    0.2    1.71   1.00000000   4.8388e-07   8.5953e+01    1.0242e+08  reachable
+    0.1    3.42   1.00000000   6.3696e-03        never         never  UNREACHABLE: R saturates at 6.370e-03
+   0.05    6.83   1.00000000   2.2537e-01        never         never  UNREACHABLE: R saturates at 2.254e-01
+   0.02   17.08   1.00000000   7.5430e-01        never         never  UNREACHABLE: R saturates at 7.543e-01
+
+sum_i E_i / tr(C) must be 1 exactly; worst deviation 4.44e-15 (realization
+averaging gave 2.7e-2, which is what the closed form removes).
+
+R(inf) under the analytic RBF covariance vs under the truncated KLE covariance
+that the trained runs actually draw from.  They agree except where R(inf) is itself
+smaller than the discarded KLE energy, i.e. at the largest gamma.
+  gamma    R(inf) RBF    R(inf) KLE      ratio
+    0.5    2.3463e-12    2.3394e-12      0.997
+    0.2    4.8388e-07    4.8388e-07      1.000
+    0.1    6.3696e-03    6.3696e-03      1.000
+   0.05    2.2537e-01    2.2537e-01      1.000
+   0.02    7.5430e-01    7.5430e-01      1.000
+
+normalised time lambda_1 T to reach each threshold
+  gamma          d=0.1         d=0.01        d=0.001       d=0.0001
+    0.5     1.1456e+00     1.8361e+02     2.0566e+03     2.9911e+04
+    0.2     1.4144e+03     7.3707e+05     1.0242e+08     6.8430e+09
+    0.1     9.5366e+07     3.9321e+12          never          never
+   0.05          never          never          never          never
+   0.02          never          never          never          never
+
+R(inf) is the share of field variance in the NTK null space: the part gradient
+flow cannot move at any time.  'never' means R(inf) >= delta.
+
+wrote /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/gamma_mse_time_128.csv
+      /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/gamma_mse_time_128.json
+      /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig3_residual_mse_vs_time.png
+      /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig4_energy_vs_ntk_eigenvalue.png
+--- [2] done in 1s
+
+--- [3] markdown tables for the report
+    wrote /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/report_tables_128.md
+    paste its blocks into NTK_SPECTRAL_BIAS_REPORT.md at the
+    <!-- report_tables.py: ... --> markers
+--- [3] done in 0s
+
+--- [4] training 5 gammas concurrently (CPU; no device to choose)
+    gamma=0.5  pid 89535  -> /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/logs/stage4_train_g0.5.log
+    gamma=0.2  pid 89536  -> /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/logs/stage4_train_g0.2.log
+    gamma=0.1  pid 89537  -> /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/logs/stage4_train_g0.1.log
+    gamma=0.05  pid 89538  -> /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/logs/stage4_train_g0.05.log
+    gamma=0.02  pid 89539  -> /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/logs/stage4_train_g0.02.log
+  final MSE/MSE0 = 8.753952e-01  predicted 9.493492e-01  max dex dev 0.052 (25905s)
+  final MSE/MSE0 = 1.531557e-01 (7493s)
+  gamma    opt   steps     lam_1 t  final MSE/MSE0    predicted  max dex dev
+  final MSE/MSE0 = 2.749738e-01  predicted 8.168177e-01  max dex dev 0.473 (25935s)
+  final MSE/MSE0 = 2.912933e-03 (7480s)
+  gamma    opt   steps     lam_1 t  final MSE/MSE0    predicted  max dex dev
+  final MSE/MSE0 = 2.886069e-02  predicted 6.260671e-01  max dex dev 1.336 (25898s)
+  final MSE/MSE0 = 7.710817e-04 (7510s)
+  gamma    opt   steps     lam_1 t  final MSE/MSE0    predicted  max dex dev
+  final MSE/MSE0 = 1.113015e-02  predicted 1.879316e-01  max dex dev 1.227 (25910s)
+  final MSE/MSE0 = 6.238941e-05 (7497s)
+  gamma    opt   steps     lam_1 t  final MSE/MSE0    predicted  max dex dev
+  final MSE/MSE0 = 7.203302e-04  predicted 1.282364e-03  max dex dev 0.261 (25934s)
+  final MSE/MSE0 = 2.014431e-05 (7480s)
+  gamma    opt   steps     lam_1 t  final MSE/MSE0    predicted  max dex dev
+    merging shards into the figure
+    0.2     gd   10000   5.000e+03      1.1130e-02   1.8793e-01        1.227
+    0.1   adam    3000         n/a      7.7108e-04          n/a          n/a
+    0.1     gd   10000   5.000e+03      2.8861e-02   6.2607e-01        1.336
+   0.05   adam    3000         n/a      2.9129e-03          n/a          n/a
+   0.05     gd   10000   5.000e+03      2.7497e-01   8.1682e-01        0.473
+   0.02   adam    3000         n/a      1.5316e-01          n/a          n/a
+   0.02     gd   10000   5.000e+03      8.7540e-01   9.4935e-01        0.052
+
+'max dex dev' is the largest |log10(trained / predicted)| over the whole trace:
+0.30 is a factor of 2, 1.0 is a decade.  It is the test of the lazy-regime
+assumption, with sampling scatter and time discretisation both removed.
+
+  gamma   R_inf (this draw)   R_inf (ensemble)   best MSE reached  below floor?
+    0.5          3.8155e-12         2.3394e-12         2.0144e-05  no
+    0.2          8.2076e-07         4.8388e-07         6.2389e-05  no
+    0.1          1.0711e-02         6.3696e-03         6.7956e-04  YES
+   0.05          2.2500e-01         2.2537e-01         2.9129e-03  YES
+   0.02          7.7330e-01         7.5430e-01         1.5316e-01  YES
+
+Adam is not a discretisation of the flow, so only the floor is a prediction for
+it: getting below R(inf) would mean the kernel has moved, i.e. the network has
+left the lazy regime the analysis assumes.
+
+wrote /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/train_vs_bound_128.json
+      /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig5_train_vs_ntk_bound.png
+--- [4] done in 33422s
+
+==================================================================
+pipeline finished in 642 min
+  figures : /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures
+            /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig1_kle_eigenvalue_decay.png
+            /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig2_ntk_eigenvalue_decay.png
+            /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig3_residual_mse_vs_time.png
+            /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig4_energy_vs_ntk_eigenvalue.png
+            /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig5_train_vs_ntk_bound.png
+  results : /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results
+==================================================================

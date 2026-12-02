@@ -1,0 +1,75 @@
+{
+  "tag": "g0.1_concat_nf64_s9",
+  "arch": "concat",
+  "base_arch": "concat",
+  "gamma": 0.1,
+  "seed": 9,
+  "width": null,
+  "depth": null,
+  "n_freq": 64,
+  "ff_dim": 128,
+  "sigmas": [
+    0.1,
+    0.412,
+    1.7
+  ],
+  "lr_scales": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "n_parameters": 235716,
+  "n_train": 13107,
+  "n_test": 3277,
+  "train_seconds": 524.8652369286865,
+  "device": "auto",
+  "metrics": {
+    "test": {
+      "rl2": 5.5968879403595744e-05,
+      "r2": 0.9999999402771516,
+      "max_abs_error": 0.0015801439226947878,
+      "rmse": 0.0001830736207060304
+    },
+    "all": {
+      "rl2": 5.2974765931963996e-05,
+      "r2": 0.9999999461047343,
+      "max_abs_error": 0.001956075763550391,
+      "rmse": 0.0001733963005481233
+    },
+    "psd": {
+      "psd_rl2": 2.0015352363310435e-06,
+      "psd_log_rl2": 0.002636581000346367
+    }
+  },
+  "files": {
+    "weights": "weights/g0.1_concat_nf64_s9.pth",
+    "preds": "preds/g0.1_concat_nf64_s9.npz"
+  },
+  "config": {
+    "gamma": 0.1,
+    "arch": "concat",
+    "width": 200,
+    "depth": 3,
+    "n_freq": 64,
+    "seed": 9,
+    "epochs": 50000,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "realization": 0,
+    "grid": 128,
+    "train_frac": 0.8,
+    "split_seed": 0,
+    "device": "auto",
+    "dtype": "float32",
+    "out": "results/sweep_architecture"
+  },
+  "created_at": "2026-11-06T11:11:59.213369+00:00",
+  "migrated": {
+    "on": "2026-11-25",
+    "from_summary": "results/arch_sweep_50k_full/shards/arch_concat_g0.1_s5-6-7-8-9/summary.json",
+    "old_weights": "results/arch_sweep_50k_full/shards/arch_concat_g0.1_s5-6-7-8-9/weights/concat_g0.1_ff128_s9.pth",
+    "old_preds": "results/arch_sweep_50k_full/shards/arch_concat_g0.1_s5-6-7-8-9/preds/concat_g0.1_ff128_s9.npz",
+    "script": "run_arch_sweep.py (archived)",
+    "note": "weights meta still carries the old tag/fields"
+  }
+}

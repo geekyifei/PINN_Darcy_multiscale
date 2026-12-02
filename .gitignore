@@ -1,0 +1,4 @@
+draft_pinn_with_Fourier_Scaling/
+.DS_Store
+__pycache__/
+*.pyc

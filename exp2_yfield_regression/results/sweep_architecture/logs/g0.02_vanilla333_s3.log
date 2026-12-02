@@ -1,0 +1,10 @@
+# from results/vanilla333_50k/logs/vanilla333_g0.02_s3.log
+[vanilla g0.02 ff128 s3]
+/usr/local/lib/python3.10/dist-packages/torch/cuda/__init__.py:129: UserWarning: CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)
+  return torch._C._cuda_getDeviceCount() > 0
+ Using CosineAnnealingLR with T_max=50000, eta_min=1e-05
+
+[train_log_T] Starting 50000 epochs of Adam...
+[train_log_T] Adam completed in 30m 59s | 
+final mse=2.3683e-05
+    rl2=1.150e-02 r2=0.998333 max=1.791e-01 rmse=3.609e-02 psd=2.761e-03

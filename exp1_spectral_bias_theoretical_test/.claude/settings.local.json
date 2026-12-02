@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 *)",
+      "Bash(~/anaconda3/envs/torch_mac_py_310/bin/python *)",
+      "Bash(chmod +x run_all.sh)",
+      "Bash(bash -n run_all.sh)",
+      "Bash(./run_all.sh --help)",
+      "Bash(./run_all.sh --grid 32 --skip-train)",
+      "Bash(grep -on 'Eqs\\\\?\\\\. \\([0-9]*\\)\\\\|Equation \\([0-9]*\\)\\\\|Eq\\\\. [0-9]*\\\\|\\(Eq\\\\. [0-9]*\\)\\\\|Eqs\\\\. \\([0-9]*\\), \\([0-9]*\\) and \\([0-9]*\\)\\\\|\\\\\\\\tag{[0-9]*}' NTK_SPECTRAL_BIAS_REPORT.md)",
+      "Bash(awk '{print $2, $3, $4, $5}')",
+      "Bash(sort -k2)",
+      "Bash(grep -n '^#\\\\{2,3\\\\} ' NTK_SPECTRAL_BIAS_REPORT.md)",
+      "Bash(grep -o '[A-Za-z.,]\\\\{0,12\\\\} \\([0-9]\\\\{1,2\\\\}\\)' NTK_SPECTRAL_BIAS_REPORT.md)",
+      "Bash(python -c ' *)",
+      "Bash(python ntk_train_vs_bound.py --plot-only)",
+      "Bash(python -)",
+      "Bash(python ntk_spectral_bias.py --replot)",
+      "Bash(python -c \"import torch,sys; print\\('torch',torch.__version__\\); print\\(sys.executable\\)\")",
+      "Bash(export PY=/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python)",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python -c 'import torch,matplotlib;print\\('\\\\''torch'\\\\'',torch.__version__,'\\\\''mpl'\\\\'',matplotlib.__version__\\)')",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python ntk_spectral_bias.py --replot)",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python ntk_gamma_mse_vs_time.py)",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python ntk_train_vs_bound.py --plot-only)",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python -)",
+      "Bash(/Users/yifeizong/anaconda3/envs/torch_mac_py_310/bin/python -c ' *)"
+    ]
+  }
+}

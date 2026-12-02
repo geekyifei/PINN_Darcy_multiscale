@@ -1,0 +1,92 @@
+==============================================================================
+NTK spectral bias vs log-conductivity correlation length
+==============================================================================
+NTK grid        : 128 x 128 (16384 points) on [0,0.5]^2
+network         : 2 -> 1000 -> 1000 -> 1, tanh, standard PyTorch init
+input scaling   : unit
+gammas          : [0.5, 0.2, 0.1, 0.05, 0.02]
+targets         : covariance operator, no realizations
+
+[1/6] empirical NTK (architecture + point locations only)
+  device          : cpu
+  parameters      : 1,005,001
+  points          : 16,384
+  parameter chunks: 31 (<= 4.00 GB per Jacobian block, plus 2.00 GB for the Gram)
+    chunk   1/31  elapsed    78.5s  eta  2355.4s
+    chunk   2/31  elapsed   158.1s  eta  2292.1s
+    chunk   3/31  elapsed   235.3s  eta  2196.5s
+    chunk   4/31  elapsed   312.1s  eta  2106.6s
+    chunk   5/31  elapsed   388.6s  eta  2020.8s
+    chunk   6/31  elapsed   465.3s  eta  1938.8s
+    chunk   7/31  elapsed   541.7s  eta  1857.1s
+    chunk   8/31  elapsed   617.7s  eta  1776.0s
+    chunk   9/31  elapsed   693.5s  eta  1695.2s
+    chunk  10/31  elapsed   770.0s  eta  1617.1s
+    chunk  11/31  elapsed   846.4s  eta  1538.8s
+    chunk  12/31  elapsed   922.8s  eta  1461.1s
+    chunk  13/31  elapsed   999.6s  eta  1384.1s
+    chunk  14/31  elapsed  1076.4s  eta  1307.0s
+    chunk  15/31  elapsed  1152.9s  eta  1229.7s
+    chunk  16/31  elapsed  1229.2s  eta  1152.4s
+    chunk  17/31  elapsed  1305.9s  eta  1075.4s
+    chunk  18/31  elapsed  1382.9s  eta   998.8s
+    chunk  19/31  elapsed  1459.4s  eta   921.7s
+    chunk  20/31  elapsed  1536.8s  eta   845.2s
+    chunk  21/31  elapsed  1613.4s  eta   768.3s
+    chunk  22/31  elapsed  1689.8s  eta   691.3s
+    chunk  23/31  elapsed  1766.5s  eta   614.4s
+    chunk  24/31  elapsed  1843.2s  eta   537.6s
+    chunk  25/31  elapsed  1919.5s  eta   460.7s
+    chunk  26/31  elapsed  1995.8s  eta   383.8s
+    chunk  27/31  elapsed  2072.3s  eta   307.0s
+    chunk  28/31  elapsed  2149.0s  eta   230.3s
+    chunk  29/31  elapsed  2225.9s  eta   153.5s
+    chunk  30/31  elapsed  2302.8s  eta    76.8s
+    chunk  31/31  elapsed  2373.4s  eta     0.0s
+  done in 2374.4s
+  chunked-vs-direct max rel. error: 2.108e-15
+[2/4] eigendecomposition (float64)
+  done in 126.0s   lambda_1=1.191613e+06  lambda_N=-1.019131e-09  asymmetry=0.00e+00  trace check=2.80e-14
+  numerical rank (lambda > 1e-14 lambda_1): 69 of 16384
+[3/4] resolved-subspace overlap  |q_i^H e_m|^2
+  done in 0.0s   Parseval max|sum_m P - 1| = 1.42e-14
+  bandwidth k_res = 3 cycles/domain (learnable share >= 1/2; grid Nyquist = 64)
+
+     k   bins   learnable   rho_k(inf)
+     0      1    1.000000   2.3315e-15
+     1      8    1.000000   3.9441e-08
+     2     12    0.999908   9.2041e-05
+     3     16    0.946353   5.3647e-02
+     4     32    0.369785   6.3022e-01
+     5     28    0.145708   8.5429e-01
+     6     40    0.072026   9.2797e-01
+     7     40    0.048985   9.5102e-01
+     8     48    0.031208   9.6879e-01
+     9     68    0.019410   9.8059e-01
+
+[4/4] exact projection  E_i = q_i^T C_gamma q_i
+
+  gamma    k_99   sumE/tr(C)       R(inf)   R(inf) KLE
+    0.5    0.68   1.00000000   2.3463e-12   2.3394e-12
+    0.2    1.71   1.00000000   4.8388e-07   4.8388e-07
+    0.1    3.42   1.00000000   6.3696e-03   6.3696e-03
+   0.05    6.83   1.00000000   2.2537e-01   2.2537e-01
+   0.02   17.08   1.00000000   7.5430e-01   7.5430e-01
+
+  worst |sumE/tr(C) - 1| = 4.44e-15   (realization averaging gave 2.7e-2)
+
+  the k_99 -> NTK map, and the same conclusion without binning
+  gamma    k_99  unlearnable(k_99)   R_inf (exact)
+    0.5    0.68         2.6941e-08      2.3463e-12
+    0.2    1.71         6.5150e-05      4.8388e-07
+    0.1    3.42         2.9316e-01      6.3696e-03
+   0.05    6.83         9.4712e-01      2.2537e-01
+   0.02   17.08         9.9707e-01      7.5430e-01
+
+figures
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig1_kle_eigenvalue_decay.png
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig2_ntk_eigenvalue_decay.png
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/ntk_spectral_bias_128.npz
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/summary_128.json
+
+done.  Now run ntk_gamma_mse_vs_time.py for figures 3 and 4.

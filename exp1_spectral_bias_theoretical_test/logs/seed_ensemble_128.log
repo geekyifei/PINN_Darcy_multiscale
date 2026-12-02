@@ -1,0 +1,192 @@
+==============================================================================
+NTK spectrum vs network initialization
+==============================================================================
+NTK grid        : 128 x 128 (16384 points) on [0,0.5]^2
+network         : 2 -> 1000 -> 1000 -> 1, tanh, standard PyTorch init
+seeds           : [0, 1, 2, 3, 4]
+  seed 0 read from ntk_spectral_bias_128.npz (matching architecture)
+
+to compute      : [1, 2, 3, 4]  (~168 min at this grid, extrapolated from the measured 128-grid run)
+
+--- seed 1 ------------------------------------------------------------
+  device          : cpu
+  parameters      : 1,005,001
+  points          : 16,384
+  parameter chunks: 31 (<= 4.00 GB per Jacobian block, plus 2.00 GB for the Gram)
+    chunk   1/31  elapsed    81.2s  eta  2434.5s
+    chunk   2/31  elapsed   161.3s  eta  2339.5s
+    chunk   3/31  elapsed   238.9s  eta  2229.9s
+    chunk   4/31  elapsed   316.7s  eta  2138.0s
+    chunk   5/31  elapsed   396.4s  eta  2061.1s
+    chunk   6/31  elapsed   472.5s  eta  1968.6s
+    chunk   7/31  elapsed   552.0s  eta  1892.6s
+    chunk   8/31  elapsed   631.0s  eta  1814.3s
+    chunk   9/31  elapsed   708.7s  eta  1732.4s
+    chunk  10/31  elapsed   785.8s  eta  1650.2s
+    chunk  11/31  elapsed   862.4s  eta  1568.0s
+    chunk  12/31  elapsed   938.9s  eta  1486.7s
+    chunk  13/31  elapsed  1016.0s  eta  1406.8s
+    chunk  14/31  elapsed  1092.8s  eta  1326.9s
+    chunk  15/31  elapsed  1169.7s  eta  1247.7s
+    chunk  16/31  elapsed  1247.4s  eta  1169.4s
+    chunk  17/31  elapsed  1323.7s  eta  1090.1s
+    chunk  18/31  elapsed  1400.3s  eta  1011.3s
+    chunk  19/31  elapsed  1476.9s  eta   932.8s
+    chunk  20/31  elapsed  1554.0s  eta   854.7s
+    chunk  21/31  elapsed  1631.9s  eta   777.1s
+    chunk  22/31  elapsed  1706.8s  eta   698.3s
+    chunk  23/31  elapsed  1781.7s  eta   619.7s
+    chunk  24/31  elapsed  1858.3s  eta   542.0s
+    chunk  25/31  elapsed  1934.3s  eta   464.2s
+    chunk  26/31  elapsed  2010.0s  eta   386.5s
+    chunk  27/31  elapsed  2085.6s  eta   309.0s
+    chunk  28/31  elapsed  2162.0s  eta   231.6s
+    chunk  29/31  elapsed  2237.3s  eta   154.3s
+    chunk  30/31  elapsed  2312.8s  eta    77.1s
+    chunk  31/31  elapsed  2381.7s  eta     0.0s
+  Gram             : 2382.7s
+  chunked-vs-direct: 1.881e-15
+  eigh             : 79.8s   lambda_1=1.227713e+06  trace check=2.81e-14
+  rank             : 69 of 16384   k_res = 3 cycles/domain
+  archived -> ntk_seed_ensemble_128.npz   elapsed 41.0 min, eta 123.1 min
+
+--- seed 2 ------------------------------------------------------------
+  device          : cpu
+  parameters      : 1,005,001
+  points          : 16,384
+  parameter chunks: 31 (<= 4.00 GB per Jacobian block, plus 2.00 GB for the Gram)
+    chunk   1/31  elapsed    75.3s  eta  2259.1s
+    chunk   2/31  elapsed   152.0s  eta  2204.4s
+    chunk   3/31  elapsed   227.7s  eta  2124.9s
+    chunk   4/31  elapsed   303.8s  eta  2050.4s
+    chunk   5/31  elapsed   379.1s  eta  1971.2s
+    chunk   6/31  elapsed   454.5s  eta  1893.8s
+    chunk   7/31  elapsed   530.1s  eta  1817.6s
+    chunk   8/31  elapsed   606.3s  eta  1743.1s
+    chunk   9/31  elapsed   682.1s  eta  1667.3s
+    chunk  10/31  elapsed   757.6s  eta  1590.9s
+    chunk  11/31  elapsed   833.4s  eta  1515.4s
+    chunk  12/31  elapsed   909.5s  eta  1440.1s
+    chunk  13/31  elapsed   984.8s  eta  1363.5s
+    chunk  14/31  elapsed  1060.9s  eta  1288.2s
+    chunk  15/31  elapsed  1139.3s  eta  1215.2s
+    chunk  16/31  elapsed  1215.8s  eta  1139.9s
+    chunk  17/31  elapsed  1291.4s  eta  1063.5s
+    chunk  18/31  elapsed  1367.1s  eta   987.4s
+    chunk  19/31  elapsed  1443.1s  eta   911.4s
+    chunk  20/31  elapsed  1519.4s  eta   835.7s
+    chunk  21/31  elapsed  1595.3s  eta   759.6s
+    chunk  22/31  elapsed  1671.3s  eta   683.7s
+    chunk  23/31  elapsed  1747.5s  eta   607.8s
+    chunk  24/31  elapsed  1823.2s  eta   531.8s
+    chunk  25/31  elapsed  1898.8s  eta   455.7s
+    chunk  26/31  elapsed  1974.6s  eta   379.7s
+    chunk  27/31  elapsed  2050.1s  eta   303.7s
+    chunk  28/31  elapsed  2126.0s  eta   227.8s
+    chunk  29/31  elapsed  2201.7s  eta   151.8s
+    chunk  30/31  elapsed  2277.5s  eta    75.9s
+    chunk  31/31  elapsed  2348.3s  eta     0.0s
+  Gram             : 2349.2s
+  chunked-vs-direct: 1.988e-15
+  eigh             : 79.5s   lambda_1=1.139094e+06  trace check=3.11e-14
+  rank             : 69 of 16384   k_res = 3 cycles/domain
+  archived -> ntk_seed_ensemble_128.npz   elapsed 81.5 min, eta 81.5 min
+
+--- seed 3 ------------------------------------------------------------
+  device          : cpu
+  parameters      : 1,005,001
+  points          : 16,384
+  parameter chunks: 31 (<= 4.00 GB per Jacobian block, plus 2.00 GB for the Gram)
+    chunk   1/31  elapsed    77.5s  eta  2323.6s
+    chunk   2/31  elapsed   154.6s  eta  2241.2s
+    chunk   3/31  elapsed   230.7s  eta  2152.9s
+    chunk   4/31  elapsed   306.2s  eta  2067.0s
+    chunk   5/31  elapsed   381.4s  eta  1983.3s
+    chunk   6/31  elapsed   457.0s  eta  1904.0s
+    chunk   7/31  elapsed   533.2s  eta  1828.0s
+    chunk   8/31  elapsed   609.2s  eta  1751.3s
+    chunk   9/31  elapsed   684.6s  eta  1673.4s
+    chunk  10/31  elapsed   760.0s  eta  1596.0s
+    chunk  11/31  elapsed   836.6s  eta  1521.1s
+    chunk  12/31  elapsed   912.5s  eta  1444.8s
+    chunk  13/31  elapsed   988.0s  eta  1368.0s
+    chunk  14/31  elapsed  1063.4s  eta  1291.3s
+    chunk  15/31  elapsed  1139.3s  eta  1215.3s
+    chunk  16/31  elapsed  1214.9s  eta  1138.9s
+    chunk  17/31  elapsed  1290.4s  eta  1062.7s
+    chunk  18/31  elapsed  1366.0s  eta   986.5s
+    chunk  19/31  elapsed  1441.8s  eta   910.6s
+    chunk  20/31  elapsed  1518.0s  eta   834.9s
+    chunk  21/31  elapsed  1593.1s  eta   758.6s
+    chunk  22/31  elapsed  1668.4s  eta   682.5s
+    chunk  23/31  elapsed  1744.3s  eta   606.7s
+    chunk  24/31  elapsed  1819.9s  eta   530.8s
+    chunk  25/31  elapsed  1894.6s  eta   454.7s
+    chunk  26/31  elapsed  1969.5s  eta   378.7s
+    chunk  27/31  elapsed  2046.5s  eta   303.2s
+    chunk  28/31  elapsed  2121.7s  eta   227.3s
+    chunk  29/31  elapsed  2196.4s  eta   151.5s
+    chunk  30/31  elapsed  2272.9s  eta    75.8s
+    chunk  31/31  elapsed  2341.9s  eta     0.0s
+  Gram             : 2342.8s
+  chunked-vs-direct: 1.983e-15
+  eigh             : 80.0s   lambda_1=1.168989e+06  trace check=3.00e-14
+  rank             : 68 of 16384   k_res = 3 cycles/domain
+  archived -> ntk_seed_ensemble_128.npz   elapsed 121.9 min, eta 40.6 min
+
+--- seed 4 ------------------------------------------------------------
+  device          : cpu
+  parameters      : 1,005,001
+  points          : 16,384
+  parameter chunks: 31 (<= 4.00 GB per Jacobian block, plus 2.00 GB for the Gram)
+    chunk   1/31  elapsed    73.8s  eta  2212.7s
+    chunk   2/31  elapsed   158.7s  eta  2301.6s
+    chunk   3/31  elapsed   234.9s  eta  2192.7s
+    chunk   4/31  elapsed   310.4s  eta  2095.4s
+    chunk   5/31  elapsed   385.8s  eta  2006.1s
+    chunk   6/31  elapsed   461.5s  eta  1922.9s
+    chunk   7/31  elapsed   537.6s  eta  1843.1s
+    chunk   8/31  elapsed   612.7s  eta  1761.6s
+    chunk   9/31  elapsed   688.2s  eta  1682.3s
+    chunk  10/31  elapsed   763.8s  eta  1603.9s
+    chunk  11/31  elapsed   840.3s  eta  1527.8s
+    chunk  12/31  elapsed   915.9s  eta  1450.1s
+    chunk  13/31  elapsed   991.5s  eta  1372.9s
+    chunk  14/31  elapsed  1067.4s  eta  1296.1s
+    chunk  15/31  elapsed  1151.4s  eta  1228.1s
+    chunk  16/31  elapsed  1227.4s  eta  1150.7s
+    chunk  17/31  elapsed  1302.7s  eta  1072.8s
+    chunk  18/31  elapsed  1377.9s  eta   995.1s
+    chunk  19/31  elapsed  1455.7s  eta   919.4s
+    chunk  20/31  elapsed  1531.1s  eta   842.1s
+    chunk  21/31  elapsed  1606.8s  eta   765.1s
+    chunk  22/31  elapsed  1682.1s  eta   688.1s
+    chunk  23/31  elapsed  1758.5s  eta   611.6s
+    chunk  24/31  elapsed  1834.2s  eta   535.0s
+    chunk  25/31  elapsed  1910.6s  eta   458.5s
+    chunk  26/31  elapsed  1986.8s  eta   382.1s
+    chunk  27/31  elapsed  2065.9s  eta   306.1s
+    chunk  28/31  elapsed  2141.1s  eta   229.4s
+    chunk  29/31  elapsed  2216.6s  eta   152.9s
+    chunk  30/31  elapsed  2294.3s  eta    76.5s
+    chunk  31/31  elapsed  2363.2s  eta     0.0s
+  Gram             : 2364.2s
+  chunked-vs-direct: 1.947e-15
+  eigh             : 79.6s   lambda_1=1.178813e+06  trace check=2.57e-14
+  rank             : 68 of 16384   k_res = 3 cycles/domain
+  archived -> ntk_seed_ensemble_128.npz   elapsed 162.6 min, eta 0.0 min
+
+ seed       lambda_1   rank   k_res
+    0   1.191613e+06     69       3
+    1   1.227713e+06     69       3
+    2   1.139094e+06     69       3
+    3   1.168989e+06     68       3
+    4   1.178813e+06     68       3
+
+  lambda_1 : mean 1.181244e+06  sd 3.240e+04  cv 2.743%
+  rank     : 68-69  (mean 68.6, sd 0.55)
+  k_res    : 3-3  (all seeds agree)
+
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/figures/fig2b_ntk_eigenvalue_decay_seeds.png
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/ntk_seed_ensemble_128.npz
+  /Users/yifeizong/Desktop/multiscale_PINN_repo/PINN_Darcy_multiscale/spectral_bias_test/results/seed_ensemble_128.json

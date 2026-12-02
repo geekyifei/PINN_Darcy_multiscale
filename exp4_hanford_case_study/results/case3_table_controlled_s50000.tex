@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Case 3: errors of the predicted head and Darcy flux at the $23{,}600$ cell centroids against the P2 finite-element reference. The predicted flux is $\hat{\mathbf q}=-\hat T\nabla\hat h$ for the strong-form PINNs and $\operatorname{curl}\hat\psi$ for the HSF-PINN; the reference flux is $\mathbf q=-\hat T\nabla h$. Flux RMSE and $\varepsilon_\infty$ are in m$^2$/day times m per model length unit.}
+\label{tab:case3}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Head} & \multicolumn{3}{c}{Flux} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+PINN & RMSE (m) & $\varepsilon_\infty$ (m) & $\varepsilon_h$ & RMSE & $\varepsilon_\infty$ & $\varepsilon_q$ \\
+\midrule
+Strong-form & $2.29$ & $7.65$ & $0.0198$ & $3.54\times10^{5}$ & $4.92\times10^{6}$ & $1.59$ \\
+Strong-form, domain decomposition & $2.77$ & $8.18$ & $0.0240$ & $3.51\times10^{5}$ & $5.18\times10^{6}$ & $1.57$ \\
+Strong-form, exact Dirichlet BC & $2.74$ & $6.35$ & $0.0237$ & $6.83\times10^{5}$ & $1.13\times10^{7}$ & $3.07$ \\
+HSF & $0.0252$ & $0.357$ & $2.18\times10^{-4}$ & $2.69\times10^{4}$ & $1.23\times10^{6}$ & $0.121$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

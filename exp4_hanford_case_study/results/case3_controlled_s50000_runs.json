@@ -1,0 +1,34 @@
+{
+ "steps": 50000,
+ "hsf_arch": "concat",
+ "lr": 0.001,
+ "lr_final": 1e-05,
+ "clip": 2.0,
+ "n_colloc": 4096,
+ "runs": [
+  {
+   "method": "strong",
+   "seed": 0,
+   "tag": "strong_ID_fair",
+   "cmd": "train_strongform.py --protocol fair --epochs 50000 --weights ID --n-colloc 4096 --clip 2 --device @DEVICE --seed 0"
+  },
+  {
+   "method": "dd",
+   "seed": 0,
+   "tag": "dd_ID_fair",
+   "cmd": "train_dd.py --protocol fair --epochs 50000 --weights ID --n-colloc 4096 --clip 2 --device @DEVICE --seed 0"
+  },
+  {
+   "method": "hardD",
+   "seed": 0,
+   "tag": "strong_hardD_ID_fair",
+   "cmd": "train_strong_hardD.py --steps 50000 --weights ID --n-colloc 4096 --lr 0.001 --lr-final 1e-05 --clip 2 --device @DEVICE --seed 0"
+  },
+  {
+   "method": "hsf",
+   "seed": 0,
+   "tag": "hsf_concat_fair",
+   "cmd": "train_hsf.py --protocol fair --head-arch concat --steps 50000 --batch 4096 --lr 0.001 --clip 2 --device @DEVICE --seed 0"
+  }
+ ]
+}

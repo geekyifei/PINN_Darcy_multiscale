@@ -1,0 +1,8 @@
+# from results/arch_sweep_50k_full/logs/arch_vanilla_g0.2_s0-1-2-3-4.log
+[vanilla g0.2 ff128 s2]
+ Using CosineAnnealingLR with T_max=50000, eta_min=1e-05
+
+[train_log_T] Starting 50000 epochs of Adam...
+[train_log_T] Adam completed in 2m 27s | 
+final mse=1.3471e-07
+    rl2=2.817e-04 r2=0.999996 max=9.681e-03 rmse=9.442e-04 psd=1.599e-04
